@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات مُسلم لتصميم السير الذاتية</title>
+    <style>
+        :root {
+            --navy: #001f3f;
+            --gold: #d4af37;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            color: var(--navy);
+        }
+        header {
+            background: var(--navy);
+            color: var(--gold);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+        .container { max-width: 800px; margin: auto; padding: 20px; }
+        
+        /* قسم العرض */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 3px solid var(--gold);
+        }
+
+        /* نموذج الطلب */
+        .order-form {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .order-form h2 { text-align: center; color: var(--navy); }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; /* لضمان عدم خروج المدخلات عن الإطار */
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--navy);
+            color: var(--gold);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background: #002d5a; transform: scale(1.02); }
+
+        .privacy-note {
+            font-size: 12px;
+            color: #27ae60;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>مُسلم العطوي لتصميم السير الذاتية الاحترافية</h1>
+        <p>نحول خبراتك إلى لوحة فنية تجذب أصحاب العمل</p>
+    </header>
+
+    <div class="container">
+        <div class="features">
+            <div class="feature-card">
+                <h3>تصميم عصري</h3>
+                <p>قوالب تتناسب مع أنظمة الـ ATS العالمية.</p>
+            </div>
+            <div class="feature-card">
+                <h3>دقة البيانات</h3>
+                <p>مراجعة لغوية وتنسيق احترافي للمحتوى.</p>
+            </div>
+            <div class="feature-card">
+                <h3>سرعة التنفيذ</h3>
+                <p>استلم سيرتك الذاتية خلال 24 ساعة فقط.</p>
+            </div>
+        </div>
+
+        <div class="order-form">
+            <h2>اطلب تصميمك الآن 📝</h2>
+            <form id="cvForm">
+                <label>الاسم الكامل:</label>
+                <input type="text" id="name" placeholder="أدخل اسمك الثلاثي" required>
+                
+                <label>رقم التواصل (واتساب):</label>
+                <input type="tel" id="phone" placeholder="05xxxxxxxx" required>
+                
+                <label>نوع التخصص:</label>
+                <input type="text" id="major" placeholder="مثلاً: إدارة أعمال، مهندس، معلم" required>
+                
+                <label>اختر الباقة:</label>
+                <select id="package">
+                    <option value="basic">تصميم سيرة ذاتية (عربي)</option>
+                    <option value="standard">تصميم سيرة ذاتية (إنجليزي)</option>
+                    <option value="premium">الباقة المتكاملة (لغتين + خطاب غطاء)</option>
+                </select>
+
+                <label>ملاحظات إضافية:</label>
+                <textarea id="notes" rows="4" placeholder="أي تفاصيل أخرى تريد إضافتها..."></textarea>
+                
+                <button type="button" onclick="sendToWhatsapp()">إرسال الطلب عبر الواتساب</button>
+                <div class="privacy-note">🔒 نضمن لك خصوصية تامة لبياناتك</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function sendToWhatsapp() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const major = document.getElementById('major').value;
+            const package = document.getElementById('package').value;
+            const notes = document.getElementById('notes').value;
+
+            // كود لفتح الواتساب مباشرة برسالة مجهزة ببيانات العميل
+            const whatsappNumber = "9665XXXXXXXX"; // ضع رقمك هنا مكان الاكسات
+            const message = `مرحباً أستاذ مسلم، أرغب بطلب خدمة تصميم CV:%0A%0A- الاسم: ${name}%0A- التخصص: ${major}%0A- الباقة: ${package}%0A- ملاحظات: ${notes}`;
+            
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
